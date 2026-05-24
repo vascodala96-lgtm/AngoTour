@@ -1,0 +1,381 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.ini {
+    position: relative;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.localr {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    color: white;
+}
+
+.intro {
+    max-width: 900px;
+    padding: 0 20px;
+    text-align: center;
+    animation: fadeIn 0.8s ease-in;
+}
+
+.intro h2 {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    font-size: 50px;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.15;
+}
+
+.intro p {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.title {
+    text-align: center;
+    margin: 40px 20px 30px;
+}
+
+.title h2 {
+    display: flex;
+    justify-content: center;
+    font-size: 36px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* ========== RESPONSIVIDADE ========== */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+    .ini {
+        min-height: 90vh;
+    }
+
+    .localr {
+        padding: 100px 20px;
+        min-height: 65vh;
+    }
+
+    .intro h2 {
+        font-size: 42px;
+        margin-bottom: 18px;
+    }
+
+    .intro p {
+        font-size: 18px;
+    }
+
+    .title h2 {
+        font-size: 32px;
+        margin: 25px 0;
+    }
+}
+
+/* Celulares médios (600px - 768px) */
+@media (max-width: 768px) {
+    .ini {
+        background-attachment: scroll;
+        min-height: 70vh;
+    }
+
+    .localr {
+        padding: 60px 15px;
+        min-height: 60vh;
+    }
+
+    .intro h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    .intro p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .title h2 {
+        font-size: 28px;
+        margin: 20px 0;
+    }
+}
+
+/* Celulares (até 600px) */
+@media (max-width: 600px) {
+    .ini {
+        background-attachment: scroll;
+        min-height: auto;
+    }
+
+    .localr {
+        padding: 50px 12px;
+    }
+
+    .intro h2 {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    .intro p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .title h2 {
+        font-size: 24px;
+        margin: 15px 0;
+    }
+}
+
+/* Celulares pequenos (até 480px) */
+@media (max-width: 480px) {
+    .ini {
+        background-attachment: scroll;
+    }
+
+    .localr {
+        padding: 45px 10px;
+    }
+
+    .intro h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        line-height: 1.3;
+    }
+
+    .intro p {
+        font-size: 13px;
+        line-height: 1.4;
+        padding: 0 5px;
+    }
+
+    .title h2 {
+        font-size: 20px;
+        margin: 12px 0;
+    }
+}
+
+/* Ultra pequeno (até 380px) */
+@media (max-width: 380px) {
+    .localr {
+        padding: 40px 8px;
+    }
+
+    .intro h2 {
+        font-size: 20px;
+    }
+
+    .intro p {
+        font-size: 12px;
+    }
+
+    .title h2 {
+        font-size: 18px;
+    }
+}
+.container {
+      max-width: 1200px;
+      margin: 20px auto;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 20px 30px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+    }
+
+    .stars {
+      color: #f4b400;
+    }
+
+    .hotel-name {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #555;
+      font-size: 1rem;
+    }
+
+    .location a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      padding: 20px 30px;
+    }
+
+    .images-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .main-image {
+      grid-column: span 2;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .main-image img, .small-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .small-images {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .info-sidebar {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+    }
+
+    .rating-box {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 1px solid #eee;
+    }
+
+    .score {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #0066cc;
+    }
+
+    .review-count {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .highlight {
+      margin: 15px 0;
+      font-size: 0.95rem;
+    }
+
+    .location-map {
+      margin-top: 20px;
+    }
+
+    .location-map img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .amenities {
+      display: flex;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .amenity {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      padding: 5px;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .reserve-btn {
+      background: #0066cc;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .reserve-btn:hover {
+      background: #0052a3;
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .thumbnail {
+      flex: 1;
+      min-width: 80px;
+    }

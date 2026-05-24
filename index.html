@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <title>ANGOTOUR</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="menubar.css">
+    <link rel="shortcut icon" href="imagem/ango_tour_logo.png" type="image/x-icon">
+</head>
+<body>
+
+    <style>
+     #dest #prov h2{
+    text-align: center;
+    font-size: 10px;
+    margin-bottom: 2px;
+    }
+    </style>
+
+<section class="ini" style="background-image: linear-gradient(rgba(0, 0, 0, 0.121), rgba(0, 0, 0, 0.125)),url(imagem/main.jpg); background-repeat: no-repeat; background-attachment: fixed; background-size: cover; "
+>
+    
+<div id="navbar"></div>
+
+<section  class="content">
+     
+    <!--  <video autoplay muted loop class="video-bg">
+    <source src="imagem/Download (2).mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+</video>
+ -->
+
+ <div class="intro">
+
+   <div class="google-btn" style="width: 500px; height: 30px; display: flex; align-items: center; justify-content: center;">
+        <div id="g_id_onload"
+        data-client_id="914638142679-ta7orfvf6ja9skhni6j7h86l68u7tib1.apps.googleusercontent.com"
+        data-callback="handleCredentialResponse">
+        </div>
+
+        <div class="g_id_signin"></div>
+   </div>
+
+    
+   <br>
+    <h2>Descubra a Beleza de Angola</h2>
+    <p>Viva experiências inesquecíveis no coração de África!</p>
+    <button onclick="window.location.href='#dest'">Explorar Destinos</button>
+    </div>
+</section>
+
+</section>
+<br>
+
+<section id="dest">
+    <div class="dest-content">
+    <h2>Destinos Populares</h2>
+    <div class="provincias">
+        <button onclick="mostrarProvincia('luanda')">Luanda</button>
+        <button onclick="mostrarProvincia('benguela')">Benguela</button>
+        <button onclick="mostrarProvincia('namibe')">Namibe</button>
+        <button onclick="mostrarProvincia('huambo')">Huambo</button>
+        <button onclick="mostrarProvincia('huila')">Huíla</button>
+        <button onclick="mostrarProvincia('bengo')">Bengo</button>
+        <button onclick="mostrarProvincia('cabinda')">Cabinda</button>
+        <button onclick="mostrarProvincia('cunene')">Cunene</button>
+        <button onclick="mostrarProvincia('malanje')">Malanje</button>
+        <button onclick="mostrarProvincia('moxico')">Moxico</button>
+    </div>
+
+        <div class="prov-descr">
+            <h4 id="prov"><i>Nossos destinos mais frequentes!</i></h4>
+        <p id="descr"></p>
+        </div>
+    
+    <div id="destino" class="destino">
+       
+       <div class="card-img">
+            <img src="imagem/cabo ledo1.webp" alt="">
+            <div class="destino-info">
+            <h3>Icolo e Bengo - Cabo Ledo</h3> 
+            <p>Conhecido internacionalmente pelas ondas para o surf, areias brancas e um ambiente tranquilo, acerca de 120 km de Luanda!</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="imagem/mussulo.jpg" alt="">
+            <div class="destino-info">
+            <h3>Luanda - Mussulo</h3> 
+            <p>Um refúgio clássico de areias e palmeiras, famoso pelos risortes, águuas calmas e diversas opções de lazer, acessivel por barco!</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/fotaleza são miguel.jpg" alt="">
+            <div class="destino-info">
+            <h3>Luanda - Fortaleza São Miguel</h3> 
+            <p>Monumento histórico com vistas sobre a areia de Luanda</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/palacio de ferro.jpg" alt="">
+            <div class="destino-info">
+            <h3>Luanda - Palácio de Ferro</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/baia azul.jfif" alt="">
+            <div class="destino-info">
+            <h3>Benguela - Baía Azul</h3> 
+            <p>Reconhecida como uma das belas do sul do país, situada na baía farta, com 3 km de extensão de águas claras!</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/restinga.jpg" alt="">
+            <div class="destino-info">
+            <h3>Benguela - Praía da Restinga</h3> 
+            <p>Localizada numa ponta de areia no lobito, sendo uma zona icónica!</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/praia morena.webp" alt="">
+            <div class="destino-info">
+            <h3>Benguela - Praía Morena</h3> 
+            <p>Uma praía popular situada no centro da cidade de Benguela!</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/pass.webp" alt="">
+            <div class="destino-info">
+            <h3>Namibe - Deserto do Namibe</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<div class="info">
+    <h2>Informações Práticas</h2>
+    <p>Tudo o que precisa saber para planear a sua viagem a Angola.</p>
+
+
+    <div class="cards">
+
+    <div class="card">
+        <div class="icon">✈️</div>
+        <h3>Como Chegar</h3>
+        <p>O Aeroporto Internacional de Luanda (LAD) recebe voos directos de Lisboa, São Paulo, Dubai e várias cidades africanas.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">💳</div>
+        <h3>Moeda & Custos</h3>
+        <p>A moeda oficial é o Kwanza (AOA). Leve dólares ou euros para câmbio. Cartões aceites nos principais hotéis.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">☀️</div>
+        <h3>Melhor Época</h3>
+        <p>De Maio a Outubro (estação seca) é ideal. Temperaturas agradáveis entre 20–28°C na maior parte do país.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Vistos</h3>
+        <p>Necessário visto para a maioria dos visitantes. Verifique os requisitos antes da viagem.</p>
+    </div>
+
+</div>
+</div>
+
+<footer>
+    <p>© 2026 AngoTour - Turismo em Angola</p>
+</footer>
+
+
+<script>
+function mostrarProvincia(provincia) {
+    const destino = document.getElementById("destino");
+
+    if (provincia === "luanda") {
+        document.getElementById("prov").innerHTML = "Luanda"
+        destino.innerHTML = `
+            <div class="card-img">
+            <img src="imagem/epic_sana/epic-sana-luanda-hotel (3).jpg" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+        `;
+    }
+
+    if (provincia === "benguela") {
+        document.getElementById("prov").innerHTML = "Benguela"
+        document.getElementById('descr').innerHTML = "Terra das Acácias Rubras"
+        destino.innerHTML = `
+        <div id="destino" class="destino">
+            <div class="card-img">
+            <img src="imagem/serra da leba.jpg" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+            </div>
+            </div>
+            
+            <div class="card-img">
+            <img src="imagem/serra da leb" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+            </div>
+            </div>
+
+            <div class="card-img">
+            <img src="imagem/serra da leba.jpg" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+            </div>
+            </div>
+
+            
+            <div class="card-img">
+            <img src="imagem/serra da leba.jpg" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+            </div>
+            </div>
+        </div>
+        
+        `;
+    }
+
+    if (provincia === "namibe") {
+        document.getElementById("prov").innerHTML = "Namibe"
+        document.getElementById('descr').innerHTML = "A Província do Namibe, em Angola, destaca-se pelas paisagens desérticas, praias paradisíacas e rica biodiversidade."
+        destino.innerHTML = `
+        <div class="card-img">
+            <img src="imagem/deserto-namibe.webp" alt="">
+            <div class="destino-info">
+            <h3>Deserto do Namibe</h3> 
+            <p>Famoso por suas dunas imensas que chegam até ao Oceano Atlântico.</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="imagem/iona nacional park.jfif" alt="">
+            <div class="destino-info">
+            <h3>Parque Nacional do Iona</h3> 
+            <p>A maior reserva natural de Angola, com paisagens únicas e fauna variada.</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/colinas vermelhas.jfif" alt="">
+            <div class="destino-info">
+            <h3>Colinas Vermelhas</h3> 
+            <p>Formações geológicas de cor avermelhada que oferecem vistas impressionantes.</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/lagoa dos arcos.jfif" alt="">
+            <div class="destino-info">
+            <h3>Lagoa do Arco</h3> 
+            <p>Um oásis natural no meio do deserto, conhecido pelas suas formações rochosas em forma de arco.</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/tombua.jfif" alt="">
+            <div class="destino-info">
+            <h3>Município do Tômbwa (Tombua)</h3> 
+            <p>Cidade piscatória famosa pelas suas dunas e praias, situada próximo ao deserto.</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/praias de moçamedes.jfif" alt="">
+            <div class="destino-info">
+            <h3>Praias de Moçâmedes</h3> 
+            <p>A capital provincial oferece belas praias e uma atmosfera tranquila.</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="imagem/arqueológico.jfif" alt="">
+            <div class="destino-info">
+            <h3>Sítios Arqueológicos</h3> 
+            <p> Existem várias pinturas rupestres e vestígios arqueológicos na região. </p>
+        </div>
+        </div>
+
+       
+    </div>
+      
+        `;
+    }
+
+if (provincia === "huambo") {
+        document.getElementById("prov").innerHTML = "Huambo"
+        destino.innerHTML = `
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+    </div>
+      
+        `;
+    }
+
+    if (provincia === "huila") {
+        document.getElementById("prov").innerHTML = "Huíla"
+        destino.innerHTML = `
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+    </div>
+      
+        `;
+    }
+
+    if (provincia === "bengo") {
+        document.getElementById("prov").innerHTML = "Bengo"
+        destino.innerHTML = `
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+    </div>
+      
+        `;
+    }
+
+    if (provincia === "cabinda") {
+        document.getElementById("prov").innerHTML = "Cabinda"
+        destino.innerHTML = `
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+    </div>
+      
+        `;
+    }
+    if (provincia === "cunene") {
+        document.getElementById("prov").innerHTML = "Cunene"
+        destino.innerHTML = `
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+    </div>
+      
+        `;
+    }
+
+    if (provincia === "malanje") {
+        document.getElementById("prov").innerHTML = "Malanje"
+        destino.innerHTML = `
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+    </div>
+      
+        `;
+    }
+    if (provincia === "moxico") {
+        document.getElementById("prov").innerHTML = "Moxico"
+        destino.innerHTML = `
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+        
+        
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+
+        <div class="card-img">
+            <img src="" alt="">
+            <div class="destino-info">
+            <h3>Luanda</h3> 
+            <p>A capital vibrante à beira-mar</p>
+        </div>
+        </div>
+    </div>
+      
+        `;
+    }
+}
+</script>
+
+<script src="index.js"></script>
+
+<script>
+function handleCredentialResponse(response) {
+
+    fetch("login_google.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            token: response.credential
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "ok"){
+            window.location.href = "dashboard.php";
+        } else {
+            alert("Erro no login");
+        }
+    });
+
+}
+</script>
+
+
+</body>
+</html>

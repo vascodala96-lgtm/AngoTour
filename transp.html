@@ -1,0 +1,71 @@
+<?php
+// Página de transporte convertida para PHP
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngoTour - Transporte</title>
+    <link rel="stylesheet" href="css/transp.css">
+    <link rel="stylesheet" href="menubar.css">
+    <link rel="shortcut icon" href="imagem/ango_tour_logo.png" type="image/x-icon">
+</head>
+<body style="background-image:linear-gradient(rgba(0, 0, 0, 0.201), rgba(0, 0, 0, 0.505)), url(imagem/img-transp.webp);background-repeat: no-repeat; background-attachment: fixed; background-size: cover;">
+
+<div id="navbar"></div>
+
+<div class="container">
+    <h1>Chamar Táxi...</h1>
+
+    <div class="taxi">
+        <input id="origem" placeholder="Ponto de partida">
+        <input id="destino" placeholder="Destino">
+        <button onclick="calcular()">Calcular</button>
+    </div>
+
+    <div class="resultado" id="resultado" style="display:none;">
+        <div class="card">
+            <h3>📍 Viagem</h3>
+            <p>Distância: <span id="distancia"></span></p>
+            <p>Tempo: <span id="tempo"></span></p>
+        </div>
+
+        <div class="card">
+            <h3>🚕 Yango</h3>
+            <p>Preço: <span id="yango"></span></p>
+            <button class="y" onclick="window.open('https://yango.com/pt_int/order/?from=order_AO', '_blank')">Chamar táxi pelo site oficial</button>
+        </div>
+
+        <div class="card">
+            <h3>🚕 Heetch</h3>
+            <p>Preço: <span id="heetch"></span></p>
+            <button class="h" onclick="window.open('https://www.heetch.com/pt/passenger')">Chamar táxi pelo site oficial</button>
+        </div>
+    </div>
+</div>
+
+<script src="JS/transp.js"></script>
+<script src="index.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const input = document.querySelector('.navbar input[type="search"]');
+    const overlay = document.getElementById('searchOverlay');
+    const close = document.getElementById('closeSearch');
+
+    if (input) {
+        input.addEventListener('focus', () => {
+            if (overlay) overlay.classList.add('active');
+        });
+    }
+
+    if (close) {
+        close.addEventListener('click', () => {
+            if (overlay) overlay.classList.remove('active');
+        });
+    }
+});
+</script>
+</body>
+</html>

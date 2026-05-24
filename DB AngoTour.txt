@@ -1,0 +1,189 @@
+
+-- BASE DE DADOS ANGOTOUR
+
+CREATE DATABASE IF NOT EXISTS angotour;
+USE angotour;
+
+
+-- TABELA: PROVINCIAS
+
+
+CREATE TABLE provincias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL
+);
+
+INSERT INTO provincias (nome) VALUES
+('Luanda'),
+('Benguela'),
+('Namibe'),
+('Huambo'),
+('Huíla'),
+('Bengo'),
+('Cabinda'),
+('Cunene'),
+('Malanje');
+
+
+-- TABELA: LOCAIS (HOTEL, RESTAURANTE, DESTINO)
+
+
+CREATE TABLE locais (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    descricao TEXT,
+    tipo ENUM('hotel','restaurante','destino') NOT NULL,
+    provincia_id INT,
+    imagem_principal VARCHAR(255),
+    avaliacao DECIMAL(2,1),
+    preco_medio DECIMAL(10,2),
+    telefone VARCHAR(50),
+    link_externo VARCHAR(255),
+    link_mapa VARCHAR(255),
+    destaque BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (provincia_id) REFERENCES provincias(id)
+);
+
+
+-- TABELA: IMAGENS (CARROSSEL)
+
+
+CREATE TABLE imagens_locais (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    local_id INT,
+    imagem_url VARCHAR(255),
+
+    FOREIGN KEY (local_id) REFERENCES locais(id) ON DELETE CASCADE
+);
+
+
+-- TABELA: SERVIÇOS
+
+
+CREATE TABLE servicos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100)
+);
+
+INSERT INTO servicos (nome) VALUES
+('Wi-Fi'),
+('Piscina'),
+('Restaurante'),
+('Spa'),
+('Estacionamento'),
+('Bar'),
+('Ar condicionado');
+
+-- RELAÇÃO LOCAIS <-> SERVIÇOS
+
+
+CREATE TABLE local_servicos (
+    local_id INT,
+    servico_id INT,
+    PRIMARY KEY (local_id, servico_id),
+
+    FOREIGN KEY (local_id) REFERENCES locais(id) ON DELETE CASCADE,
+    FOREIGN KEY (servico_id) REFERENCES servicos(id) ON DELETE CASCADE
+);
+
+
+-- USUÁRIOS (LOGIN or LOGIN GOOGLE)
+
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha VARCHAR(255),
+
+    google_id VARCHAR(255),
+    foto VARCHAR(255),
+
+    tipo ENUM('usuario', 'admin') DEFAULT 'usuario',
+
+    ultimo_login DATETIME,
+
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+UPDATE usuarios 
+SET tipo = 'admin' 
+WHERE email = 'vascodala96@gmail.com';
+
+-- DADOS REAIS (TESTE)
+
+
+-- HOTÉIS
+INSERT INTO locais 
+(nome, descricao, tipo, provincia_id, imagem_principal, avaliacao, telefone, link_externo, link_mapa, destaque)
+VALUES
+('EPIC SANA Luanda', 
+'Hotel luxuoso com vista panorâmica, piscinas e spa.', 
+'hotel', 1, 
+'imagem/epic_sana/epic.jpg', 
+4.8, 
+'+244 222 642 600',
+'https://www.sanahotels.com/pt/hotel/epic-sana-luanda/',
+'https://www.google.com/maps?q=epic+sana+luanda',
+TRUE),
+
+('Hotel Skyna Luanda', 
+'Hotel moderno com excelente localização e conforto.', 
+'hotel', 1, 
+'imagem/skyna/skyna-room.jpg', 
+4.5, 
+'+244 924 170 300',
+'https://skynahotels.com',
+'https://www.google.com/maps?q=hotel+skyna+luanda',
+TRUE);
+
+-- RESTAURANTES
+INSERT INTO locais 
+(nome, descricao, tipo, provincia_id, imagem_principal, avaliacao, link_externo, link_mapa)
+VALUES
+('Café Delmar',
+'Restaurante com vista para o mar e ambiente sofisticado.',
+'restaurante', 1,
+'imagem/gastro.jfif',
+4.6,
+'https://www.cafedelmar.co.ao/',
+'https://www.google.com/maps?q=cafe+delmar+luanda');
+
+-- DESTINOS
+INSERT INTO locais 
+(nome, descricao, tipo, provincia_id, imagem_principal, avaliacao)
+VALUES
+('Ilha do Mussulo',
+'Destino turístico famoso pelas praias e resorts.',
+'destino', 1,
+'imagem/mussulo.jpg',
+4.7),
+
+('Deserto do Namibe',
+'Paisagens únicas com dunas impressionantes.',
+'destino', 3,
+'imagem/deserto-namibe.webp',
+4.9);
+
+
+-- IMAGENS EXTRA (CARROSSEL)
+-- Cada local pode armazenar até 5 imagens extras na tabela imagens_locais.
+
+
+INSERT INTO imagens_locais (local_id, imagem_url) VALUES
+(1, 'imagem/epic_sana/epic-luanda.jpg'),
+(1, 'imagem/epic_sana/epic-sana-luanda-hotel (1).jpg'),
+(1, 'imagem/epic_sana/epic-sana-luanda-hotel (2).jpg'),
+(1, 'imagem/epic_sana/epic-sana-luanda-hotel (3).jpg'),
+(1, 'imagem/epic_sana/epic-sana-luanda-hotel.jpg'),
+(2, 'imagem/skyna/skyna-gym.jfif'),
+(2, 'imagem/skyna/skyna-pool.jpg'),
+(2, 'imagem/skyna/skyna-rest.jpg'),
+(2, 'imagem/skyna/skyna-logo.png'),
+(3, 'imagem/img-rest.jpg'),
+(3, 'imagem/rest.avif'),
+(3, 'imagem/baia azul.jfif');

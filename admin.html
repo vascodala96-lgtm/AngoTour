@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Novo Local</title>
+<link rel="shortcut icon" href="imagem/ango_tour_logo.png" type="image/x-icon">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+body {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+                url('imagem/main.jpg') no-repeat center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.container {
+    display: flex;
+    width: 900px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    animation: fadeIn 0.8s ease;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* FORM LADO ESQUERDO */
+.form-section {
+    flex: 1;
+    padding: 30px;
+    color: white;
+}
+
+.form-section h2 {
+    margin-bottom: 20px;
+}
+
+/* INPUT GROUP */
+.input-group {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    outline: none;
+}
+.input-group option{
+    color: black;
+}
+
+/* LABEL FLUTUANTE */
+.input-group label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 14px;
+    color: #ddd;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group select:focus + label {
+    top: -8px;
+    font-size: 12px;
+    color: #fff;
+}
+
+/* FILE */
+.file-input {
+    margin-top: 10px;
+    color: white;
+}
+
+/* CHECKBOX */
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 6px;
+    background: #a03125;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c0392b;
+    transform: scale(1.03);
+}
+
+/* PREVIEW LADO DIREITO */
+.preview {
+    width: 40%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    color: white;
+}
+
+.preview img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: none;
+}
+
+.preview h3 {
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVO */
+@media(max-width: 800px){
+    .container {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .preview {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="form-section">
+        <h2>Novo Local</h2>
+
+        <form action="admin.php" method="POST" enctype="multipart/form-data">
+
+            <div class="input-group">
+                <input type="text" name="nome" placeholder="Nome" required oninput="updatePreview()">
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="descricao" placeholder="Descrição" oninput="updatePreview()">
+            </div>
+
+            <div class="input-group">
+                <select name="tipo" required>
+                    <option value="">Tipo</option>
+                    <option value="hotel">Hotel</option>
+                    <option value="restaurante">Restaurante</option>
+                    <option value="destino">Destino</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <select name="provincia_id" required>
+                    <option value="">Província</option>
+                    <option value="1">Luanda</option>
+                    <option value="2">Benguela</option>
+                    <option value="3">Namibe</option>       
+                    <option value="4">Huanbo</option>
+                    <option value="5">Huíla</option>
+                    <option value="6">Bengo</option>
+                    <option value="7">Cabinda</option>
+                    <option value="8">Cunene</option>
+                    <option value="9">Malanje</option>
+                    <option value="10">Moxico</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <input type="number" step="0.1" name="avaliacao" placeholder="Avaliação">
+            </div>
+
+            <div class="input-group">
+                <input type="" step="0.1" name="preco_medio" placeholder="Preço médio">
+            </div>
+
+            <div class="input-group">
+                <input type="tel" step="0.1" name="telefone" placeholder="Telefone">
+            </div>
+
+            <div class="input-group">
+                <input type="url" step="0.1" name="link_externo" placeholder="link externo">
+            </div>
+
+            <div class="input-group">
+                <input type="url" step="0.1" name="link_mapa" placeholder="link da localização no mapa">
+            </div>
+
+            <div class="input-group">
+                <label>Imagem principal</label>
+                <input type="file" name="imagem" class="file-input" onchange="previewImage(event)" required>
+            </div>
+
+            <div class="input-group">
+                <label>Imagens extras (até 5)</label>
+                <input type="file" name="imagens[]" class="file-input" multiple accept="image/*">
+            </div>
+
+            <div class="checkbox">
+                <input type="checkbox" name="destaque">
+                <span>Destaque</span>
+            </div>
+
+            <button type="submit">Cadastrar</button>
+
+        </form>
+    </div>
+
+    
+    <div class="preview">
+        <img id="previewImg">
+        <h3 id="previewNome">Nome do Local</h3>
+        <p id="previewDesc">Descrição aparecerá aqui...</p>
+    </div>
+
+</div>
+
+<script>
+function previewImage(event) {
+    const img = document.getElementById('previewImg');
+    img.src = URL.createObjectURL(event.target.files[0]);
+    img.style.display = 'block';
+}
+
+function updatePreview() {
+    document.getElementById('previewNome').innerText =
+        document.querySelector('[name="nome"]').value || "Nome do Local";
+
+    document.getElementById('previewDesc').innerText =
+        document.querySelector('[name="descricao"]').value || "Descrição aparecerá aqui...";
+}
+</script>
+
+</body>
+</html>
